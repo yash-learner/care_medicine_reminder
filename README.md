@@ -47,13 +47,13 @@ bin/dev
 
 Open http://localhost:3000, go to **Import**, and paste a CARE prescription JSON (see `test/fixtures/files/care_prescription.json`).
 
-Enable notifications under **Settings** (HTTPS or localhost). Due reminders are sent by:
+Enable notifications under **Settings** (HTTPS or localhost). Due reminders are sent automatically every minute while `bin/dev` (or `bin/rails s`) is running. To send immediately:
 
 ```bash
 bin/rails reminders:dispatch
 ```
 
-In production, Solid Queue runs `DispatchDueRemindersJob` every minute (`config/recurring.yml`).
+In production, Solid Queue runs `DispatchDueRemindersJob` every minute (`config/recurring.yml`). Local development uses the same schedule, with the Solid Queue supervisor started inside Puma.
 
 Optional environment variables: `DB_HOST`, `DB_USERNAME`, `DB_PASSWORD`, `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`. Development generates VAPID keys into `tmp/vapid.yml`.
 

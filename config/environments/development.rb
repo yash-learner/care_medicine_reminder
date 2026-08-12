@@ -58,6 +58,13 @@ Rails.application.configure do
   # Highlight code that triggered redirect in logs.
   config.action_dispatch.verbose_redirect_logs = true
 
+  # Recurring dose reminders (config/recurring.yml) need Solid Queue, not the
+  # in-process :async adapter. The Puma plugin runs the worker+scheduler in
+  # the same `bin/dev` / `bin/rails s` process.
+  config.active_job.queue_adapter = :solid_queue
+  config.solid_queue.connects_to = { database: { writing: :queue } }
+  config.solid_queue.silence_polling = true
+
   # Suppress logger output for asset requests.
   config.assets.quiet = true
 

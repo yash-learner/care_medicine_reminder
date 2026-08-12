@@ -259,7 +259,7 @@ There are two competing `action_push_web` gems. v1 uses the `web-push` gem direc
 ### 8.2 Delivery pipeline
 
 ```text
-DispatchDueRemindersJob  (every minute in production)
+DispatchDueRemindersJob  (every minute in development and production)
   → Reminders::Dispatcher
       → due pending occurrences (scheduled_at <= now)
       → Notifications::Broadcaster
@@ -267,6 +267,12 @@ DispatchDueRemindersJob  (every minute in production)
           → Notifications::NativePush  (returns :skipped)
       → mark leftover pending older than 2 hours as missed
 ```
+
+The "Send due notifications now" button runs this job **in the web request**. That is why it worked locally even when nothing fired at the clock time.
+
+Automatic send needs Solid Queue's recurring scheduler. v1 originally registered the minute job only under `production:` in `config/recurring.yml`, and development used the in-process `:async` adapter with no worker. That was a **development configuration gap**, not a bug in dosage parsing or web push.
+
+Fix: development now uses Solid Queue (queue database `care_medicine_reminder_development_queue`), `config/recurring.yml` has the same `every minute` task for development, and Puma starts the Solid Queue supervisor in development (`plugin :solid_queue`). `bin/dev` / `bin/rails s` is enough; a separate `bin/jobs` process is optional. Set `SOLID_QUEUE_IN_PUMA=false` if you run `bin/jobs` yourself.
 
 If no browser is registered, we still mark the occurrence `sent` and write a `skipped` `NotificationDelivery`. That avoids retrying forever and makes the Today UI usable without push permission. A later increment can change this to “leave pending until a device exists.”
 

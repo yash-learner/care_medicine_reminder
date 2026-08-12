@@ -3,10 +3,10 @@
 <div class="flex flex-wrap items-end justify-between gap-4">
   <div>
     <h1 class="text-2xl font-semibold tracking-tight">Today's reminders</h1>
-    <p class="mt-1 text-sm text-slate-600">Doses scheduled for <%= Time.current.in_time_zone(app_setting.time_zone).strftime("%A, %-d %B %Y") %>.</p>
+    <p class="mt-1 text-sm text-slate-600">Doses scheduled for <%= Time.current.in_time_zone(app_setting.time_zone).strftime("%A, %-d %B %Y") %>. While the app is running, due doses are checked every minute.</p>
   </div>
   <div class="flex flex-wrap gap-2">
-    <%= button_to "Send due notifications", dispatch_due_reminder_occurrences_path, method: :post, class: "rounded-lg bg-teal-700 px-3 py-2 text-sm font-medium text-white hover:bg-teal-800" %>
+    <%= button_to "Send due notifications now", dispatch_due_reminder_occurrences_path, method: :post, class: "rounded-lg bg-teal-700 px-3 py-2 text-sm font-medium text-white hover:bg-teal-800" %>
     <%= link_to "Import prescription", new_prescription_path, class: "rounded-lg bg-white px-3 py-2 text-sm font-medium text-teal-800 ring-1 ring-teal-200 hover:bg-teal-50" %>
   </div>
 </div>
