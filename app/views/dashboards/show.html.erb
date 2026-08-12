@@ -1,0 +1,68 @@
+<% content_for :title, "Today · CARE Medicine Reminder" %>
+
+<div class="flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <h1 class="text-2xl font-semibold tracking-tight">Today's reminders</h1>
+    <p class="mt-1 text-sm text-slate-600">Doses scheduled for <%= Time.current.in_time_zone(app_setting.time_zone).strftime("%A, %-d %B %Y") %>. While the app is running, due doses are checked every minute.</p>
+  </div>
+  <div class="flex flex-wrap gap-2">
+    <%= button_to "Send due notifications now", dispatch_due_reminder_occurrences_path, method: :post, class: "rounded-lg bg-teal-700 px-3 py-2 text-sm font-medium text-white hover:bg-teal-800" %>
+    <%= link_to "Import prescription", new_prescription_path, class: "rounded-lg bg-white px-3 py-2 text-sm font-medium text-teal-800 ring-1 ring-teal-200 hover:bg-teal-50" %>
+  </div>
+</div>
+
+<% unless @push_enabled %>
+  <div class="mt-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
+    Enable web push in <%= link_to "Settings", settings_path, class: "font-medium underline" %> so reminders can reach this browser. Native Android and iOS push will come later.
+  </div>
+<% end %>
+
+<section class="mt-8 space-y-3">
+  <% if @today.any? %>
+    <% @today.each do |occurrence| %>
+      <%= render "reminder_occurrences/card", occurrence: occurrence %>
+    <% end %>
+  <% else %>
+    <div class="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
+      <p class="text-base font-medium text-slate-800">No doses scheduled for today</p>
+      <p class="mt-1 text-sm text-slate-600">Import a CARE medication request JSON to create morning, noon, evening, and night reminders from patterns like 1-1-1 and 1-0-1.</p>
+      <%= link_to "Import JSON", new_prescription_path, class: "mt-4 inline-flex rounded-lg bg-teal-700 px-4 py-2 text-sm font-medium text-white hover:bg-teal-800" %>
+    </div>
+  <% end %>
+</section>
+
+<% if @upcoming.any? %>
+  <section class="mt-10">
+    <h2 class="text-lg font-semibold">Coming up</h2>
+    <ul class="mt-3 divide-y divide-slate-200 overflow-hidden rounded-2xl bg-white ring-1 ring-slate-200">
+      <% @upcoming.each do |occurrence| %>
+        <li class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm">
+          <div>
+            <p class="font-medium text-slate-900"><%= occurrence.medication.name %></p>
+            <p class="text-slate-600"><%= occurrence.body %></p>
+          </div>
+          <p class="text-slate-500"><%= format_when(occurrence.scheduled_at, occurrence.patient.time_zone) %></p>
+        </li>
+      <% end %>
+    </ul>
+  </section>
+<% end %>
+
+<% if @prescriptions.any? %>
+  <section class="mt-10">
+    <div class="flex items-center justify-between">
+      <h2 class="text-lg font-semibold">Imported prescriptions</h2>
+      <%= link_to "View all", prescriptions_path, class: "text-sm font-medium text-teal-800 hover:underline" %>
+    </div>
+    <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+      <% @prescriptions.each do |prescription| %>
+        <li>
+          <%= link_to prescription_path(prescription), class: "block rounded-2xl bg-white p-4 ring-1 ring-slate-200 hover:ring-teal-300" do %>
+            <p class="font-medium text-slate-900"><%= prescription.patient.name %></p>
+            <p class="text-sm text-slate-600"><%= pluralize(prescription.medications.size, "medicine") %> · <%= prescription.care_facility_name.presence || "CARE import" %></p>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  </section>
+<% end %>

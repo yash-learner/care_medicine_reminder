@@ -1,30 +1,52 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
-    <title><%= content_for(:title) || "Care Medicine Reminder" %></title>
+    <title><%= content_for(:title) || "CARE Medicine Reminder" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="Care Medicine Reminder">
+    <meta name="application-name" content="CARE Medicine Reminder">
     <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#0f766e">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
     <%= yield :head %>
 
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+    <%= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
 
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <main class="container mx-auto mt-28 px-5 flex">
+  <body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
+    <header class="bg-teal-800 text-white shadow-sm">
+      <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-4">
+        <div>
+          <%= link_to root_path, class: "text-lg font-semibold tracking-tight" do %>
+            CARE Medicine Reminder
+          <% end %>
+          <p class="text-xs text-teal-100">From a CARE prescription to dose reminders</p>
+        </div>
+        <nav class="flex flex-wrap gap-1">
+          <%= nav_link "Today", root_path %>
+          <%= nav_link "Prescriptions", prescriptions_path %>
+          <%= nav_link "Import", new_prescription_path %>
+          <%= nav_link "Settings", settings_path %>
+        </nav>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-4 py-8">
+      <% if notice.present? %>
+        <p class="mb-6 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900"><%= notice %></p>
+      <% end %>
+      <% if alert.present? %>
+        <p class="mb-6 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900"><%= alert %></p>
+      <% end %>
       <%= yield %>
     </main>
   </body>

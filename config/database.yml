@@ -18,14 +18,25 @@ default: &default
   # For details on connection pooling, see Rails configuration guide
   # https://guides.rubyonrails.org/configuring.html#database-pooling
   max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
-  host: <%= ENV['DB_HOST'] %>
-  username: <%= ENV['DB_USERNAME'] %>
-  password: <%= ENV['DB_PASSWORD'] %>
+  <% if ENV["DB_HOST"].present? %>
+  host: <%= ENV["DB_HOST"] %>
+  <% end %>
+  <% if ENV["DB_USERNAME"].present? %>
+  username: <%= ENV["DB_USERNAME"] %>
+  <% end %>
+  <% if ENV["DB_PASSWORD"].present? %>
+  password: <%= ENV["DB_PASSWORD"] %>
+  <% end %>
 
 
 development:
-  <<: *default
-  database: care_medicine_reminder_development
+  primary:
+    <<: *default
+    database: care_medicine_reminder_development
+  queue:
+    <<: *default
+    database: care_medicine_reminder_development_queue
+    migrations_paths: db/queue_migrate
 
   # The specified database role being used to connect to PostgreSQL.
   # To create additional roles in PostgreSQL see `$ createuser --help`.

@@ -21,7 +21,10 @@ module CareMedicineReminder
     # These settings can be overridden in specific environments using the files
     # in config/environments, which are processed later.
     #
-    # config.time_zone = "Central Time (US & Canada)"
+    # CARE is used primarily in India; patients can override on their record.
+    config.time_zone = "Asia/Kolkata"
+    # Keep time-of-day columns (morning 9:00, etc.) as wall-clock values, not UTC instants.
+    config.active_record.time_zone_aware_types = [ :datetime ]
     # config.eager_load_paths << Rails.root.join("extras")
   end
 end
