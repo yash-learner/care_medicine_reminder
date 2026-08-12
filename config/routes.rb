@@ -18,4 +18,15 @@ Rails.application.routes.draw do
   resource :settings, only: %i[show update] do
     post :test_notification, on: :member
   end
+
+  namespace :android do
+    resources :alarms, only: :index do
+      member do
+        post :take
+        post :skip
+        post :snooze
+        post :fired
+      end
+    end
+  end
 end

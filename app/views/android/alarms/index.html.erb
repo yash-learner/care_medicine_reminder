@@ -1,0 +1,47 @@
+<% content_for :title, "Android alarms · CARE Medicine Reminder" %>
+
+<h1 class="text-2xl font-semibold tracking-tight">Android dose alarms</h1>
+<p class="mt-1 text-sm text-slate-600">
+  Rails keeps the dose calendar. The Hotwire Native Android app registers exact alarms on the phone so a dose can ring at the clock time even if the app is closed.
+</p>
+
+<% if hotwire_native_app? %>
+  <div class="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-950">
+    You are in the Android app. Opening this page (or Today) syncs upcoming doses onto the device clock.
+    Grant notification and exact-alarm permission if Android asks.
+  </div>
+  <div class="mt-4">
+    <button type="button"
+            data-action="bridge--alarm#sync"
+            class="rounded-lg bg-teal-700 px-3 py-2 text-sm font-medium text-white hover:bg-teal-800">
+      Sync dose alarms now
+    </button>
+  </div>
+<% else %>
+  <div class="mt-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
+    This page is a browser. Web push still works here. Exact alarms need the Android app in
+    <code class="rounded bg-amber-100 px-1">android/</code> — open it in Android Studio, point it at this Rails server, and install on a phone or emulator.
+  </div>
+<% end %>
+
+<section class="mt-8 rounded-2xl bg-white p-5 ring-1 ring-slate-200">
+  <h2 class="text-lg font-semibold">Upcoming doses the phone will ring</h2>
+  <p class="mt-1 text-sm text-slate-600">Pending and recently sent doses from 2 hours ago through the next 7 days.</p>
+
+  <% occurrences = @calendar[:occurrences] %>
+  <% if occurrences.any? %>
+    <ul class="mt-4 divide-y divide-slate-200">
+      <% occurrences.each do |item| %>
+        <li class="flex flex-wrap items-center justify-between gap-2 py-3 text-sm">
+          <div>
+            <p class="font-medium text-slate-900"><%= item[:medication_name] %></p>
+            <p class="text-slate-600"><%= item[:body] %></p>
+          </div>
+          <p class="text-slate-500"><%= Time.iso8601(item[:scheduled_at]).in_time_zone(app_setting.time_zone).strftime("%d %b, %-I:%M %p") %></p>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="mt-4 text-sm text-slate-500">No upcoming clock doses. Import a CARE prescription first.</p>
+  <% end %>
+</section>

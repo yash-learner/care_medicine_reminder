@@ -363,12 +363,13 @@ The sample fixture is an anonymized CARE retrieve payload plus extra medicines (
 
 Keep this order unless product says otherwise:
 
-1. **Native push** — add `action_push_native`, `ApplicationPushDevice`, fill in `Notifications::NativePush`. Same occurrence, extra channel rows.
+1. **Android exact alarm** — Hotwire Native app + `AlarmManager`. Same occurrence calendar, client-side clock. See [`android-alarm.md`](android-alarm.md).
 2. **CARE API import** — paste a URL + token instead of JSON; still parse with `Care::PrescriptionImporter`.
 3. **Accounts** — a user owns patients and devices.
-4. **Alarm / local notification** — still `channel: alarm` on the schedule; may be client-side on native.
+4. **Native push** — add `action_push_native`, `ApplicationPushDevice`, fill in `Notifications::NativePush`. Same occurrence, extra channel rows. Needs an Android/iOS app (the alarm app is that shell).
 5. **SMS / WhatsApp / voice** — provider adapters behind `Notifications::*`, quiet hours, opt-in.
 6. **Visit dispatch** — occurrence becomes a task for a human or robot; do not model the robot in v1.
+7. **iOS alarm-equivalent** — local notifications + Apple critical-alert entitlement; there is no Android-style exact alarm API.
 
 When adding a channel, do not fork `ReminderSchedule`. Add a delivery adapter and a `NotificationDelivery` row.
 

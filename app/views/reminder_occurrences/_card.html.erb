@@ -11,6 +11,7 @@
     <% if occurrence.pending? || occurrence.sent? %>
       <div class="flex gap-2">
         <%= button_to "Taken", reminder_occurrence_path(occurrence, occurrence_action: "taken"), method: :patch, class: "rounded-lg bg-emerald-700 px-3 py-1.5 text-sm font-medium text-white hover:bg-emerald-800" %>
+        <%= button_to "Snooze 10 min", reminder_occurrence_path(occurrence, occurrence_action: "snoozed"), method: :patch, class: "rounded-lg bg-white px-3 py-1.5 text-sm font-medium text-teal-800 ring-1 ring-teal-200 hover:bg-teal-50" %>
         <%= button_to "Skip", reminder_occurrence_path(occurrence, occurrence_action: "skipped"), method: :patch, class: "rounded-lg bg-white px-3 py-1.5 text-sm font-medium text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50" %>
       </div>
     <% end %>

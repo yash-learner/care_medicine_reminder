@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CARE Medicine Reminder</string>
+    <string name="alarm_kicker">Time to take your medicine</string>
+    <string name="taken">Taken</string>
+    <string name="snooze">Snooze 10 minutes</string>
+    <string name="skip">Skip this dose</string>
+    <string name="alarm_channel_name">Dose alarms</string>
+    <string name="alarm_channel_description">Rings at the prescribed clock time even if the app is closed.</string>
+</resources>

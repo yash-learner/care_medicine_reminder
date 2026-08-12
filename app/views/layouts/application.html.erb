@@ -22,7 +22,9 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
+  <body class="min-h-screen bg-slate-50 text-slate-900 antialiased"
+        data-controller="bridge--alarm"
+        data-bridge--alarm-url-value="<%= android_alarms_path(format: :json) %>">
     <header class="bg-teal-800 text-white shadow-sm">
       <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-4">
         <div>
@@ -35,6 +37,7 @@
           <%= nav_link "Today", root_path %>
           <%= nav_link "Prescriptions", prescriptions_path %>
           <%= nav_link "Import", new_prescription_path %>
+          <%= nav_link "Alarms", android_alarms_path %>
           <%= nav_link "Settings", settings_path %>
         </nav>
       </div>
