@@ -1,0 +1,33 @@
+<% content_for :title, "#{@patient.name} · reminder times" %>
+
+<p class="text-sm text-teal-800"><%= link_to "Back", prescriptions_path, class: "hover:underline" %></p>
+<h1 class="mt-1 text-2xl font-semibold tracking-tight"><%= @patient.name %></h1>
+<p class="mt-1 text-sm text-slate-600">Default times for each part of the day. Each medicine can still override a slot on its prescription page.</p>
+
+<%= form_with model: @patient, class: "mt-8 max-w-lg space-y-4 rounded-2xl bg-white p-5 ring-1 ring-slate-200" do |form| %>
+  <div>
+    <%= form.label :name, class: "text-sm font-medium" %>
+    <%= form.text_field :name, class: "mt-1 w-full rounded-lg border-slate-300 text-sm" %>
+  </div>
+  <div>
+    <%= form.label :phone_number, class: "text-sm font-medium" %>
+    <%= form.telephone_field :phone_number, class: "mt-1 w-full rounded-lg border-slate-300 text-sm" %>
+  </div>
+  <div>
+    <%= form.label :time_zone, class: "text-sm font-medium" %>
+    <%= form.time_zone_select :time_zone, ActiveSupport::TimeZone.all, {}, class: "mt-1 w-full rounded-lg border-slate-300 text-sm" %>
+  </div>
+  <div class="grid grid-cols-2 gap-3">
+    <% DayPartTimes::DAY_PARTS.each do |part| %>
+      <div>
+        <%= form.label :"#{part}_at", part.humanize, class: "text-sm font-medium" %>
+        <%= form.time_field :"#{part}_at", value: @patient.clock_for(part), class: "mt-1 w-full rounded-lg border-slate-300 text-sm" %>
+      </div>
+    <% end %>
+  </div>
+  <label class="flex items-center gap-2 text-sm text-slate-700">
+    <%= check_box_tag :apply_to_schedules, "1", true, class: "rounded text-teal-700" %>
+    Apply these times to this patient's existing reminders
+  </label>
+  <%= form.submit "Save times", class: "rounded-lg bg-teal-700 px-4 py-2 text-sm font-medium text-white hover:bg-teal-800" %>
+<% end %>

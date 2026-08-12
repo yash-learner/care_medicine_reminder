@@ -1,0 +1,52 @@
+<% content_for :title, "Settings · CARE Medicine Reminder" %>
+
+<h1 class="text-2xl font-semibold tracking-tight">Settings</h1>
+<p class="mt-1 text-sm text-slate-600">Default clock times used when a CARE frequency maps to morning, noon, evening, or night. Each patient and each medicine can override them.</p>
+
+<%= form_with model: @setting, url: settings_path, method: :patch, class: "mt-8 max-w-lg space-y-4 rounded-2xl bg-white p-5 ring-1 ring-slate-200" do |form| %>
+  <div>
+    <%= form.label :time_zone, class: "text-sm font-medium" %>
+    <%= form.time_zone_select :time_zone, ActiveSupport::TimeZone.all, {}, class: "mt-1 w-full rounded-lg border-slate-300 text-sm" %>
+  </div>
+  <div class="grid grid-cols-2 gap-3">
+    <% DayPartTimes::DAY_PARTS.each do |part| %>
+      <div>
+        <%= form.label :"#{part}_at", part.humanize, class: "text-sm font-medium" %>
+        <%= form.time_field :"#{part}_at", value: @setting.clock_for(part), class: "mt-1 w-full rounded-lg border-slate-300 text-sm" %>
+      </div>
+    <% end %>
+  </div>
+  <%= form.submit "Save defaults", class: "rounded-lg bg-teal-700 px-4 py-2 text-sm font-medium text-white hover:bg-teal-800" %>
+<% end %>
+
+<section class="mt-10 max-w-lg rounded-2xl bg-white p-5 ring-1 ring-slate-200">
+  <h2 class="text-lg font-semibold">Web push notifications</h2>
+  <p class="mt-1 text-sm text-slate-600">
+    This version uses the browser Push API (PWA). Rails 8.1 Action Push Native will cover Android and iOS in a later increment. Later channels — alarm, phone call, SMS, WhatsApp, and an in-person visit — will use the same reminder schedules.
+  </p>
+  <div class="mt-4 flex flex-wrap gap-2">
+    <button type="button"
+            class="rounded-lg bg-teal-700 px-3 py-2 text-sm font-medium text-white hover:bg-teal-800"
+            data-controller="notifications"
+            data-action="notifications#subscribe"
+            data-notifications-vapid-public-key-value="<%= vapid_public_key %>"
+            data-notifications-subscriptions-url-value="<%= push_subscriptions_path %>"
+            data-notifications-service-worker-url-value="<%= pwa_service_worker_path(format: :js) %>">
+      Enable notifications on this device
+    </button>
+    <%= button_to "Send test notification", test_notification_settings_path, method: :post, class: "rounded-lg bg-white px-3 py-2 text-sm font-medium text-teal-800 ring-1 ring-teal-200 hover:bg-teal-50" %>
+  </div>
+
+  <% if @subscriptions.any? %>
+    <ul class="mt-4 space-y-2 text-sm">
+      <% @subscriptions.each do |subscription| %>
+        <li class="flex items-center justify-between gap-2 rounded-lg bg-slate-50 px-3 py-2">
+          <span class="truncate text-slate-600"><%= subscription.user_agent.presence || subscription.endpoint %></span>
+          <%= button_to "Remove", push_subscription_path(subscription), method: :delete, class: "text-rose-700 hover:underline" %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="mt-4 text-sm text-slate-500">No browsers registered yet.</p>
+  <% end %>
+</section>

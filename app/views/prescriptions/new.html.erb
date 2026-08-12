@@ -1,0 +1,44 @@
+<% content_for :title, "Import prescription · CARE Medicine Reminder" %>
+
+<h1 class="text-2xl font-semibold tracking-tight">Import a CARE prescription</h1>
+<p class="mt-2 max-w-2xl text-sm text-slate-600">
+  Paste the JSON from a CARE medication request prescription — the payload with a
+  <code class="rounded bg-slate-100 px-1">medications</code> array — or upload the file.
+  We map FHIR timing codes and M-A-N patterns such as <strong>1-1-1</strong>, <strong>1-0-1</strong>, and <strong>1-0-0</strong>
+  onto morning, noon, evening, and night reminders.
+</p>
+
+<%= form_with url: prescriptions_path, method: :post, multipart: true, class: "mt-8 space-y-6" do %>
+  <div data-controller="json-import" class="rounded-2xl border border-dashed border-slate-300 bg-white p-4">
+    <label class="block text-sm font-medium text-slate-800">Prescription JSON</label>
+    <%= text_area_tag :json_text, params[:json_text], rows: 14, data: { json_import_target: "textarea" }, class: "mt-2 w-full rounded-xl border-slate-300 font-mono text-xs shadow-sm focus:border-teal-600 focus:ring-teal-600", placeholder: '{ "id": "...", "medications": [ { "dosage_instruction": [{ "text": "1-0-1" }] } ] }' %>
+    <div class="mt-3 flex flex-wrap items-center gap-3">
+      <label class="inline-flex cursor-pointer items-center gap-2 text-sm text-teal-800">
+        <span class="rounded-lg bg-teal-50 px-3 py-1.5 font-medium ring-1 ring-teal-200">Choose file</span>
+        <%= file_field_tag :json_file, accept: "application/json,.json", class: "sr-only", data: { json_import_target: "file", action: "change->json-import#readFile" } %>
+      </label>
+      <p class="text-xs text-slate-500">CARE retrieve payload or a single medication request.</p>
+    </div>
+  </div>
+
+  <fieldset class="space-y-2">
+    <legend class="text-sm font-medium text-slate-800">When should the course start?</legend>
+    <label class="flex items-start gap-2 text-sm text-slate-700">
+      <%= radio_button_tag :start_mode, "auto", true, class: "mt-1 text-teal-700" %>
+      <span><strong>Auto</strong> — use the prescribed window, or start today if that course has already ended.</span>
+    </label>
+    <label class="flex items-start gap-2 text-sm text-slate-700">
+      <%= radio_button_tag :start_mode, "today", false, class: "mt-1 text-teal-700" %>
+      <span><strong>Start today</strong> — keep the duration, ignore the original start date.</span>
+    </label>
+    <label class="flex items-start gap-2 text-sm text-slate-700">
+      <%= radio_button_tag :start_mode, "prescribed", false, class: "mt-1 text-teal-700" %>
+      <span><strong>As prescribed</strong> — keep CARE authored-on / bounds exactly.</span>
+    </label>
+  </fieldset>
+
+  <div class="flex gap-3">
+    <%= submit_tag "Create reminders", class: "rounded-lg bg-teal-700 px-4 py-2 text-sm font-medium text-white hover:bg-teal-800" %>
+    <%= link_to "Cancel", root_path, class: "rounded-lg px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100" %>
+  </div>
+<% end %>

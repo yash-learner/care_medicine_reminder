@@ -1,0 +1,25 @@
+<% content_for :title, "Prescriptions · CARE Medicine Reminder" %>
+
+<div class="flex items-end justify-between gap-4">
+  <h1 class="text-2xl font-semibold tracking-tight">Prescriptions</h1>
+  <%= link_to "Import JSON", new_prescription_path, class: "rounded-lg bg-teal-700 px-3 py-2 text-sm font-medium text-white hover:bg-teal-800" %>
+</div>
+
+<% if @prescriptions.any? %>
+  <ul class="mt-6 space-y-3">
+    <% @prescriptions.each do |prescription| %>
+      <li class="rounded-2xl bg-white p-4 ring-1 ring-slate-200">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <%= link_to prescription.patient.name, prescription_path(prescription), class: "text-base font-medium text-teal-800 hover:underline" %>
+            <p class="text-sm text-slate-600"><%= pluralize(prescription.medications.size, "medicine") %> · <%= prescription.care_facility_name.presence || "CARE" %></p>
+            <p class="text-xs text-slate-500">Imported <%= format_when(prescription.created_at) %></p>
+          </div>
+          <span class="rounded-full px-2 py-0.5 text-xs font-medium ring-1 <%= status_class(prescription.status) %>"><%= prescription.status.presence || "imported" %></span>
+        </div>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p class="mt-8 text-sm text-slate-600">No prescriptions yet. Import a CARE medication request JSON to get started.</p>
+<% end %>

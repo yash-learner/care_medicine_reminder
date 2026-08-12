@@ -1,0 +1,189 @@
+{
+  "id": "fb59e0c9-7a0e-4c47-9954-0e8ae896a692",
+  "status": "active",
+  "note": null,
+  "name": null,
+  "created_date": "2026-03-17T18:03:59.705275Z",
+  "prescribed_by": {
+    "id": "b24067d6-2d88-40f1-a7f6-97100c64ea0a",
+    "first_name": "Admin",
+    "last_name": "Admin"
+  },
+  "medications": [
+    {
+      "id": "33539110-2fd5-49eb-90e9-69303e9e5843",
+      "status": "active",
+      "intent": "order",
+      "category": "inpatient",
+      "priority": "routine",
+      "do_not_perform": false,
+      "medication": {
+        "code": "353205009",
+        "system": "http://snomed.info/sct",
+        "display": "Xylometazoline hydrochloride 1 mg/mL nasal spray"
+      },
+      "dosage_instruction": [
+        {
+          "text": "1-0-0",
+          "route": {
+            "code": "26643006",
+            "system": "http://snomed.info/sct",
+            "display": "Oral route"
+          },
+          "timing": {
+            "code": {
+              "code": "AM",
+              "system": "http://terminology.hl7.org/CodeSystem/v3-GTSAbbreviation",
+              "display": "Every morning"
+            },
+            "repeat": {
+              "period": "1",
+              "frequency": 1,
+              "period_unit": "d",
+              "bounds_duration": {
+                "unit": "d",
+                "value": "5"
+              }
+            }
+          },
+          "dose_and_rate": {
+            "type": "ordered",
+            "dose_quantity": {
+              "unit": {
+                "code": "{tbl}",
+                "system": "http://unitsofmeasure.org",
+                "display": "tablets"
+              },
+              "value": "1"
+            }
+          },
+          "as_needed_boolean": false
+        }
+      ],
+      "authored_on": "2026-03-17T18:03:10.434000Z",
+      "note": "3234234"
+    },
+    {
+      "id": "aaaaaaaa-1111-2222-3333-444444444441",
+      "status": "active",
+      "intent": "order",
+      "category": "outpatient",
+      "priority": "routine",
+      "do_not_perform": false,
+      "medication": {
+        "code": "322236009",
+        "system": "http://snomed.info/sct",
+        "display": "Paracetamol 500 mg oral tablet"
+      },
+      "dosage_instruction": [
+        {
+          "text": "1-1-1",
+          "timing": {
+            "code": {
+              "code": "TID",
+              "system": "http://terminology.hl7.org/CodeSystem/v3-GTSAbbreviation",
+              "display": "Three times a day"
+            },
+            "repeat": {
+              "period": "1",
+              "frequency": 3,
+              "period_unit": "d",
+              "bounds_duration": { "unit": "d", "value": "5" }
+            }
+          },
+          "dose_and_rate": {
+            "type": "ordered",
+            "dose_quantity": {
+              "unit": { "code": "{tbl}", "display": "tablets", "system": "http://unitsofmeasure.org" },
+              "value": "1"
+            }
+          },
+          "as_needed_boolean": false
+        }
+      ],
+      "authored_on": "2026-03-17T18:03:10.434000Z"
+    },
+    {
+      "id": "aaaaaaaa-1111-2222-3333-444444444442",
+      "status": "active",
+      "intent": "order",
+      "category": "outpatient",
+      "priority": "routine",
+      "do_not_perform": false,
+      "medication": {
+        "code": "27658006",
+        "system": "http://snomed.info/sct",
+        "display": "Amoxicillin 500 mg oral capsule"
+      },
+      "dosage_instruction": [
+        {
+          "text": "1-0-1",
+          "timing": {
+            "code": {
+              "code": "BID",
+              "system": "http://terminology.hl7.org/CodeSystem/v3-GTSAbbreviation",
+              "display": "Two times a day"
+            },
+            "repeat": {
+              "period": "1",
+              "frequency": 2,
+              "period_unit": "d",
+              "bounds_duration": { "unit": "d", "value": "5" }
+            }
+          },
+          "dose_and_rate": {
+            "type": "ordered",
+            "dose_quantity": {
+              "unit": { "code": "{tbl}", "display": "tablets", "system": "http://unitsofmeasure.org" },
+              "value": "1"
+            }
+          },
+          "as_needed_boolean": false
+        }
+      ],
+      "authored_on": "2026-03-17T18:03:10.434000Z"
+    },
+    {
+      "id": "aaaaaaaa-1111-2222-3333-444444444443",
+      "status": "active",
+      "intent": "order",
+      "category": "outpatient",
+      "priority": "routine",
+      "do_not_perform": false,
+      "medication": {
+        "code": "387517004",
+        "system": "http://snomed.info/sct",
+        "display": "Paracetamol"
+      },
+      "dosage_instruction": [
+        {
+          "text": "SOS",
+          "as_needed_boolean": true,
+          "dose_and_rate": {
+            "type": "ordered",
+            "dose_quantity": {
+              "unit": { "code": "{tbl}", "display": "tablets", "system": "http://unitsofmeasure.org" },
+              "value": "1"
+            }
+          }
+        }
+      ],
+      "authored_on": "2026-03-17T18:03:10.434000Z"
+    }
+  ],
+  "encounter": {
+    "id": "b69c68b3-e673-45a8-a905-2e97ee96ce80",
+    "status": "planned",
+    "patient": {
+      "id": "851c4111-c4b3-4bc6-b615-7760b33dba11",
+      "name": "Test Patient",
+      "gender": "male",
+      "phone_number": "+910000000000",
+      "date_of_birth": "2001-08-31"
+    },
+    "facility": {
+      "id": "6909ac5e-37b5-4ff7-8311-65610685ed44",
+      "name": "Fort Kochi Sree Sudheendra Medical Mission Hospital"
+    }
+  }
+}
