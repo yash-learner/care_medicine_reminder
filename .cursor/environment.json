@@ -1,0 +1,17 @@
+{
+  "name": "Care Medicine Reminder",
+  "install": "./.cursor/install.sh",
+  "start": "./.cursor/start.sh",
+  "terminals": [
+    {
+      "name": "rails",
+      "command": "bin/dev"
+    }
+  ],
+  "ports": [
+    {
+      "name": "web server",
+      "port": 3000
+    }
+  ]
+}
