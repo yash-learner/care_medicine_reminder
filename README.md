@@ -4,6 +4,8 @@ A Rails 8.1 app that turns a [CARE](https://care.ohc.network) medication request
 
 This is the first increment: **import CARE JSON → create reminders → web push**. Later increments can add native Android/iOS push (Rails 8.1 Action Push Native), alarms, phone calls, SMS, WhatsApp, and an in-person visit — those channels will reuse the same schedules.
 
+Planning, CARE mapping research, and design decisions for this increment are in [`docs/design.md`](docs/design.md).
+
 ## What v1 does
 
 1. Upload or paste a CARE prescription retrieve payload (the JSON with a `medications` array).
