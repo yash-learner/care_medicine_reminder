@@ -72,9 +72,59 @@ Set `sdk.dir` to your Android SDK. Then set `care.baseUrl`:
 | Where the app runs | `care.baseUrl` |
 | --- | --- |
 | Emulator | `http://10.0.2.2:3000` (this is the default) |
-| Physical phone | `http://YOUR_LAN_IP:3000` (Rails already listens on all interfaces) |
+| Physical phone over USB | `http://127.0.0.1:3000` plus `adb reverse` (recommended) |
+| Physical phone over Wi‑Fi | `http://WINDOWS_WIFI_IP:3000` plus WSL portproxy (see below) |
 
 Rebuild after changing `care.baseUrl` (it is baked into `BuildConfig`).
+
+## Physical phone shows nothing at `http://192.168.x.x:3000`
+
+That address is the **Windows Wi‑Fi NIC**. Rails in **WSL2** sits behind NAT, so the phone (and often even Windows itself) cannot reach Puma on that IP. `http://127.0.0.1:3000` working in a Windows browser does **not** mean `http://192.168.29.246:3000` will work.
+
+### Check Rails first (WSL)
+
+```bash
+bin/rails s -b 0.0.0.0
+```
+
+In Windows Chrome: `http://127.0.0.1:3000` must load. If it does not, the phone cannot load anything.
+
+### Recommended: USB + `adb reverse` (no LAN IP)
+
+1. Enable USB debugging on the phone, plug it in, accept the prompt.
+2. In **Windows** PowerShell (Android SDK `platform-tools` on `PATH`):
+
+```powershell
+adb devices
+adb reverse tcp:3000 tcp:3000
+```
+
+3. Set `care.baseUrl=http://127.0.0.1:3000` in `local.properties`, rebuild, install.
+4. On the phone Chrome, open `http://127.0.0.1:3000` — that request is tunneled to Windows, then to WSL if `127.0.0.1:3000` already works there.
+
+Re-run `adb reverse` after unplugging or restarting `adb`.
+
+### Wi‑Fi: forward Windows :3000 into WSL
+
+In **Windows PowerShell as Administrator**:
+
+```powershell
+# WSL2 IP (changes after some reboots)
+wsl hostname -I
+# use the first IPv4, e.g. 172.28.123.45
+
+netsh interface portproxy add v4tov4 listenaddress=0.0.0.0 listenport=3000 connectaddress=172.28.123.45 connectport=3000
+netsh advfirewall firewall add rule name="Rails 3000" dir=in action=allow protocol=TCP localport=3000
+```
+
+Phone and PC must be on the **same Wi‑Fi** (not guest/AP isolation). Then `http://192.168.29.246:3000` should load in phone Chrome **before** you expect the app to load it.
+
+List / remove the forward:
+
+```powershell
+netsh interface portproxy show all
+netsh interface portproxy delete v4tov4 listenaddress=0.0.0.0 listenport=3000
+```
 
 ## Compile error: Kotlin metadata 2.3.0 vs 2.0.0
 
