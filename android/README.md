@@ -2,12 +2,61 @@
 
 This folder is a Hotwire Native Android shell around the Rails app. It registers **exact alarms** for upcoming doses so a medicine reminder can ring at the clock time with the app closed.
 
-Open this directory in Android Studio (File → Open → `android/`).
+Open this directory in Android Studio (File → Open → `android/`). You must open the folder that contains `settings.gradle.kts`, not the Rails repo root.
+
+## WSL (Ubuntu) + Android Studio on Windows
+
+A Gradle Android project **inside WSL** usually will not open cleanly in **Windows** Android Studio (`\\wsl$\Ubuntu\...`). Pick one setup:
+
+### Option A — Recommended: copy `android/` onto the Windows filesystem
+
+In PowerShell:
+
+```powershell
+mkdir $env:USERPROFILE\src -ErrorAction SilentlyContinue
+robocopy \\wsl$\Ubuntu\home\<you>\path\to\care_medicine_reminder\android $env:USERPROFILE\src\care-medicine-reminder-android /E
+```
+
+Then in Android Studio: **File → Open** → `C:\Users\<you>\src\care-medicine-reminder-android`.
+
+Create `local.properties` (do not commit it):
+
+```properties
+sdk.dir=C:\\Users\\<you>\\AppData\\Local\\Android\\Sdk
+care.baseUrl=http://10.0.2.2:3000
+```
+
+Rails can stay in WSL (`bin/dev`). The emulator’s `10.0.2.2` is the **Windows** host. From WSL, bind Rails on all interfaces so the emulator can reach it:
+
+```bash
+# in the Rails app, WSL
+bin/rails s -b 0.0.0.0
+```
+
+If `bin/dev` already listens on `0.0.0.0:3000`, that is enough. If the emulator cannot load the site, from Windows browse `http://127.0.0.1:3000` first, then retry the app.
+
+### Option B — Android Studio for Linux inside WSL (WSLg)
+
+Install the [Linux Android Studio](https://developer.android.com/studio) inside Ubuntu, install an SDK under `$HOME/Android/Sdk`, then:
+
+```bash
+cd /path/to/care_medicine_reminder/android
+cp local.properties.example local.properties
+# sdk.dir=/home/<you>/Android/Sdk
+# care.baseUrl=http://10.0.2.2:3000   # emulator in WSL
+studio.sh .    # or open this folder from the Linux Android Studio welcome screen
+```
+
+Do **not** point Linux Gradle at `C:\Users\...\Android\Sdk`.
+
+### If Android Studio says it is not a project
+
+You opened the Rails root. The Gradle files live in `android/settings.gradle.kts` and `android/app/build.gradle.kts`. Open **that** `android` directory.
 
 ## Prerequisites
 
-- Android Studio (API 28+ / Android 9)
-- The Rails app running (`bin/dev` in the repo root)
+- Android Studio (API 28+ / Android 9) **or** a copy of `android/` on Windows as above
+- The Rails app running (`bin/dev` or `bin/rails s -b 0.0.0.0` in the repo root)
 - An emulator, or a phone on the same network
 
 ## Point the app at Rails
