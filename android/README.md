@@ -85,6 +85,10 @@ Hotwire Native 1.3.1 is compiled with **Kotlin 2.3**. If the project still uses 
 
 The Gradle plugins in `build.gradle.kts` must be Kotlin **2.3.0** (already set in this repo). After pulling, **File → Sync Project with Gradle Files**, then **Build → Clean Project** and rebuild. If you copied `android/` onto Windows, recopy or `git pull` that copy so it picks up the plugin bump.
 
+## Merge error: duplicate `META-INF/.../MANIFEST.MF`
+
+`:app:mergeDebugJavaResource` can fail because OkHttp 5 and JSpecify each include `META-INF/versions/9/OSGI-INF/MANIFEST.MF`. The app packaging block excludes that OSGI metadata (Android does not use it). Pull, sync Gradle, rebuild.
+
 ## Run
 
 1. Start Rails: `bin/rails db:prepare && bin/dev`

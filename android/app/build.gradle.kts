@@ -51,6 +51,14 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+
+    // OkHttp 5 (via Hotwire Native) and JSpecify all ship the same
+    // multi-release OSGI manifest. Android does not need it.
+    packaging {
+        resources {
+            excludes += "META-INF/versions/9/OSGI-INF/MANIFEST.MF"
+        }
+    }
 }
 
 kotlin {
