@@ -92,12 +92,17 @@ In Windows Chrome: `http://127.0.0.1:3000` must load. If it does not, the phone 
 ### Recommended: USB + `adb reverse` (no LAN IP)
 
 1. Enable USB debugging on the phone, plug it in, accept the prompt.
-2. In **Windows** PowerShell (Android SDK `platform-tools` on `PATH`):
+2. `adb` is not on PATH by default. In **Windows** PowerShell:
 
 ```powershell
-adb devices
-adb reverse tcp:3000 tcp:3000
+$adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
+# If that file is missing, copy sdk.dir from local.properties and use:
+#   & "C:\Users\yasht\AppData\Local\Android\Sdk\platform-tools\adb.exe"
+& $adb devices
+& $adb reverse tcp:3000 tcp:3000
 ```
+
+`adb devices` must list your phone (`device`, not `unauthorized`). If it is empty, enable USB debugging and accept the RSA prompt on the phone.
 
 3. Set `care.baseUrl=http://127.0.0.1:3000` in `local.properties`, rebuild, install.
 4. On the phone Chrome, open `http://127.0.0.1:3000` — that request is tunneled to Windows, then to WSL if `127.0.0.1:3000` already works there.
