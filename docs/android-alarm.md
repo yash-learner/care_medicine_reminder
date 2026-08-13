@@ -44,6 +44,7 @@ The dispatcher and web push are unchanged. If a browser is registered, a due dos
 Path: [`android/`](../android/README.md)
 
 - Hotwire Native 1.3.1 wrapping `http://10.0.2.2:3000` (emulator) or a LAN URL
+- Kotlin **2.3.0** (Hotwire Native 1.3.1 ships 2.3 metadata; Kotlin 2.0.x cannot compile against it)
 - Exact alarms, full-screen intent, reboot re-arm
 - WorkManager refresh every 15 minutes while the device has network
 - No FCM / Action Push Native in this increment
