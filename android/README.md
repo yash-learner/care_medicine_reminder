@@ -76,6 +76,15 @@ Set `sdk.dir` to your Android SDK. Then set `care.baseUrl`:
 
 Rebuild after changing `care.baseUrl` (it is baked into `BuildConfig`).
 
+## Compile error: Kotlin metadata 2.3.0 vs 2.0.0
+
+Hotwire Native 1.3.1 is compiled with **Kotlin 2.3**. If the project still uses Kotlin **2.0.x**, `:app:compileDebugKotlin` fails with:
+
+- `Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.0.0.`
+- `FileAnalysisException` on `AlarmActivity.kt` (`source must not be null`) — that is the compiler crashing on the metadata mismatch, not a bug in the activity.
+
+The Gradle plugins in `build.gradle.kts` must be Kotlin **2.3.0** (already set in this repo). After pulling, **File → Sync Project with Gradle Files**, then **Build → Clean Project** and rebuild. If you copied `android/` onto Windows, recopy or `git pull` that copy so it picks up the plugin bump.
+
 ## Run
 
 1. Start Rails: `bin/rails db:prepare && bin/dev`
