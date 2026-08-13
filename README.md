@@ -4,7 +4,7 @@ A Rails 8.1 app that turns a [CARE](https://care.ohc.network) medication request
 
 This is the first increment: **import CARE JSON → create reminders → web push**. This branch also adds **Android exact alarms** via a Hotwire Native app (see [`docs/android-alarm.md`](docs/android-alarm.md) and [`android/`](android/)). Later: native FCM/APNs push, phone calls, SMS, WhatsApp, and an in-person visit — those channels reuse the same schedules.
 
-Planning, CARE mapping research, and design decisions for this increment are in [`docs/design.md`](docs/design.md). Rails concepts, product thinking, and decision-making notes for Yaswanth are in [`docs/learnings-for-yaswanth.md`](docs/learnings-for-yaswanth.md). Android alarm design is in [`docs/android-alarm.md`](docs/android-alarm.md).
+Planning, CARE mapping research, and design decisions for this increment are in [`docs/design.md`](docs/design.md). Rails concepts, product thinking, and decision-making notes for Yaswanth are in [`docs/learnings-for-yaswanth.md`](docs/learnings-for-yaswanth.md). Android alarm design is in [`docs/android-alarm.md`](docs/android-alarm.md). Android concepts for a web developer are in [`docs/android-learnings-for-yaswanth.md`](docs/android-learnings-for-yaswanth.md).
 
 ## What v1 does
 

@@ -41,7 +41,7 @@ The dispatcher and web push are unchanged. If a browser is registered, a due dos
 
 ## What the Android app added
 
-Path: [`android/`](../android/README.md)
+Path: [`android/`](../android/README.md). Concepts for a web developer: [`android-learnings-for-yaswanth.md`](android-learnings-for-yaswanth.md).
 
 - Hotwire Native 1.3.1 wrapping `http://10.0.2.2:3000` (emulator) or a LAN URL
 - Kotlin **2.3.0** (Hotwire Native 1.3.1 ships 2.3 metadata; Kotlin 2.0.x cannot compile against it)

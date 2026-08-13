@@ -1,6 +1,6 @@
 # Android app (Hotwire Native + exact alarms)
 
-This folder is a Hotwire Native Android shell around the Rails app. It registers **exact alarms** for upcoming doses so a medicine reminder can ring at the clock time with the app closed.
+This folder is a Hotwire Native Android shell around the Rails app. If you are a web developer, start with [`docs/android-learnings-for-yaswanth.md`](../docs/android-learnings-for-yaswanth.md). It registers **exact alarms** for upcoming doses so a medicine reminder can ring at the clock time with the app closed.
 
 Open this directory in Android Studio (File → Open → `android/`). You must open the folder that contains `settings.gradle.kts`, not the Rails repo root.
 
@@ -96,8 +96,7 @@ In Windows Chrome: `http://127.0.0.1:3000` must load. If it does not, the phone 
 
 ```powershell
 $adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
-# If that file is missing, copy sdk.dir from local.properties and use:
-#   & "C:\Users\yasht\AppData\Local\Android\Sdk\platform-tools\adb.exe"
+# If missing, open android/local.properties and use sdk.dir\platform-tools\adb.exe
 & $adb devices
 & $adb reverse tcp:3000 tcp:3000
 ```
