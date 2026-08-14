@@ -416,3 +416,5 @@ The upgrade from “I can write a Rails scaffold” to “I can ship a product�
 - writing down why (this file, and `design.md`)
 
 Next increment — native push, CARE API import, or accounts — should feel like filling in a box that already exists, not starting over.
+
+The Android shell is a different stack. Concepts used there (AlarmManager, WebView, permissions), mapped to web, are in [`android-learnings-for-yaswanth.md`](android-learnings-for-yaswanth.md).

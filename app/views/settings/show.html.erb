@@ -22,7 +22,7 @@
 <section class="mt-10 max-w-lg rounded-2xl bg-white p-5 ring-1 ring-slate-200">
   <h2 class="text-lg font-semibold">Web push notifications</h2>
   <p class="mt-1 text-sm text-slate-600">
-    This version uses the browser Push API (PWA). Rails 8.1 Action Push Native will cover Android and iOS in a later increment. Later channels — alarm, phone call, SMS, WhatsApp, and an in-person visit — will use the same reminder schedules.
+    Browsers use the Push API (PWA). On Android, the Hotwire Native app rings an exact alarm from the same dose calendar — see <%= link_to "Alarms", android_alarms_path, class: "font-medium text-teal-800 underline" %>. Native FCM/APNs push is still later. Phone call, SMS, WhatsApp, and a visit will reuse these schedules too.
   </p>
   <div class="mt-4 flex flex-wrap gap-2">
     <button type="button"

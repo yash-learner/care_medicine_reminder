@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.CareMedicineReminder" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/teal_800</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="android:statusBarColor">@color/teal_800</item>
+        <item name="android:navigationBarColor">@color/slate_50</item>
+    </style>
+
+    <style name="Theme.CareMedicineReminder.Alarm" parent="Theme.Material3.Light.NoActionBar">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowShowWallpaper">false</item>
+        <item name="android:statusBarColor">@color/teal_800</item>
+        <item name="android:navigationBarColor">@color/teal_800</item>
+    </style>
+</resources>

@@ -11,9 +11,15 @@
   </div>
 </div>
 
-<% unless @push_enabled %>
+<% if hotwire_native_app? %>
+  <div class="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm text-teal-950">
+    This Android app will ring an exact alarm for each upcoming dose. Grant notification and exact-alarm permission if asked.
+    <%= link_to "See scheduled alarms", android_alarms_path, class: "font-medium underline" %>.
+  </div>
+<% elsif !@push_enabled %>
   <div class="mt-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
-    Enable web push in <%= link_to "Settings", settings_path, class: "font-medium underline" %> so reminders can reach this browser. Native Android and iOS push will come later.
+    Enable web push in <%= link_to "Settings", settings_path, class: "font-medium underline" %> so reminders can reach this browser.
+    On Android, install the Hotwire Native app so doses can ring as a clock alarm — see <%= link_to "Alarms", android_alarms_path, class: "font-medium underline" %>.
   </div>
 <% end %>
 
